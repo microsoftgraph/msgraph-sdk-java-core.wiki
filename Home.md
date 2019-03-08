@@ -1,1 +1,1 @@
-# Welcome to the msgraph-sdk-java-core wiki!
+# Welcome to the MSGraph Sdk Java core library wiki!
