@@ -17,6 +17,7 @@ String body = "{" +
 RequestBody postBody = RequestBody.create(MediaType.parse("application/json"), body);
 Request requestCreateNotebook = new Request
 	.Builder()
+        .addHeader("Content-Type", "application/json")
 	.url("https://graph.microsoft.com/v1.0/me/onenote/notebooks")
 	.post(postBody)
 	.build();
@@ -30,6 +31,7 @@ String content = requestContent.getBatchRequestContent();
 ```
 ## 3. Make call to $batch endpoint
 ```java
+OkHttpClient client = HttpClients.createDefault(auth);
 Request batchRequest = new Request
 	.Builder()
 	.url("https://graph.microsoft.com/v1.0/$batch")
