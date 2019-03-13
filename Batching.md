@@ -1,4 +1,5 @@
 # Make Batch Requests to Microsoft Graph!
+Learn more about [json batching in this doc](https://docs.microsoft.com/en-us/graph/json-batching)
 ## 1. Create MSBatch Request Steps (examples below)
 ```java
 Request requestGetMe = new Request.Builder().url("https://graph.microsoft.com/v1.0/me/").build();
