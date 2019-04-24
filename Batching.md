@@ -9,7 +9,7 @@ MSBatchRequestStep stepGetMe = new MSBatchRequestStep("1", requestGetMe, arrayOf
 ```java
 Request requestGetMePlannerTasks = new Request.Builder().url("https://graph.microsoft.com/v1.0/me/planner/tasks").build();
 List<String> arrayOfDependsOnIdsGetMePlannerTasks = Arrays.asList("1");
-MSBatchRequestStep stepMePlannerTasks = new MSBatchRequestStep("2", requestGetMePlannerTasks, dependsOnGetMePlannerTasks);
+MSBatchRequestStep stepMePlannerTasks = new MSBatchRequestStep("2", requestGetMePlannerTasks, arrayOfDependsOnIdsGetMePlannerTasks);
 ```
 ```java
 String body = "{" + 
@@ -22,7 +22,7 @@ Request requestCreateNotebook = new Request
 	.url("https://graph.microsoft.com/v1.0/me/onenote/notebooks")
 	.post(postBody)
 	.build();
-MSBatchRequestStep stepCreateNotebook = new MSBatchRequestStep("3", requestCreateNotebook, null);
+MSBatchRequestStep stepCreateNotebook = new MSBatchRequestStep("3", requestCreateNotebook, Arrays.asList("2"));
 ```
 ## 2. Create MSBatch Request Content and get content
 ```java
