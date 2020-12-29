@@ -43,6 +43,9 @@ Request request = new Request.Builder()
 		.url("url")
                 .build();
 ```
+
+> Note: due the the way OkHttp interceptors are designed, an error will only be returned if all the retry attempts for a request fail. No errors will be returned for previous unsuccessful attempts if one attempt completes successfully.
+
 ### Using RedirectOptions at request level
 ```java
 IShouldRedirect shouldRedirect = new IShouldRedirect() {
